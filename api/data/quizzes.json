@@ -1,0 +1,69 @@
+[
+  {
+    "quiz_id": "quiz-apis",
+    "title": "APIs and webhooks",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Which HTTP method is normally used to read a resource without changing it?",
+        "options": {
+          "a": "POST",
+          "b": "GET",
+          "c": "DELETE"
+        },
+        "answer": "b",
+        "explanation": "GET is safe: it reads data and should not change anything on the server."
+      },
+      {
+        "id": "q2",
+        "question": "What does a 404 status code mean?",
+        "options": {
+          "a": "Server error",
+          "b": "Not authorised",
+          "c": "Resource not found"
+        },
+        "answer": "c",
+        "explanation": "404 means the server could not find the requested resource. 5xx codes are server errors and 401/403 are about auth."
+      },
+      {
+        "id": "q3",
+        "question": "Who sends the request in a webhook?",
+        "options": {
+          "a": "The service where the event happened",
+          "b": "The user's browser",
+          "c": "The database"
+        },
+        "answer": "a",
+        "explanation": "With a webhook the source service pushes an HTTP request to your URL when an event happens, instead of you polling it."
+      }
+    ]
+  },
+  {
+    "quiz_id": "quiz-rag",
+    "title": "RAG basics",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "What is the main goal of RAG?",
+        "options": {
+          "a": "Make the model faster",
+          "b": "Give the model relevant external text at question time",
+          "c": "Reduce the model's size"
+        },
+        "answer": "b",
+        "explanation": "RAG retrieves relevant passages and adds them to the prompt so the answer is grounded in them."
+      },
+      {
+        "id": "q2",
+        "question": "What is stored in a vector store?",
+        "options": {
+          "a": "Embeddings of text chunks plus their metadata",
+          "b": "The model weights",
+          "c": "User passwords"
+        },
+        "answer": "a",
+        "explanation": "Each chunk is stored as an embedding vector alongside metadata such as its source file."
+      }
+    ]
+  }
+]

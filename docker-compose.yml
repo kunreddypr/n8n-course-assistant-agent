@@ -1,0 +1,36 @@
+services:
+  progress-api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-Europe/Paris}
+      - TZ=${GENERIC_TIMEZONE:-Europe/Paris}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      # the workflows read these with $env.*
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - PROGRESS_API_URL=${PROGRESS_API_URL:-http://progress-api:8000}
+      # the ingestion workflow reads the markdown notes from /data/course_notes
+      - N8N_RESTRICT_FILE_ACCESS_TO=/data
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflows:/workflows:ro
+      - ./data:/data:ro
+    depends_on:
+      progress-api:
+        condition: service_healthy
+
+volumes:
+  n8n_data:

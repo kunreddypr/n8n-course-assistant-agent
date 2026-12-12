@@ -1,0 +1,43 @@
+[
+  {
+    "learner_id": "l001",
+    "name": "Camille",
+    "track": "AI automation",
+    "completed_modules": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "quiz_scores": {
+      "quiz-apis": 67
+    },
+    "last_activity": "2026-12-11"
+  },
+  {
+    "learner_id": "l002",
+    "name": "Yanis",
+    "track": "AI automation",
+    "completed_modules": [
+      "m1"
+    ],
+    "quiz_scores": {},
+    "last_activity": "2026-12-02"
+  },
+  {
+    "learner_id": "l003",
+    "name": "Sofia",
+    "track": "AI automation",
+    "completed_modules": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5"
+    ],
+    "quiz_scores": {
+      "quiz-apis": 100,
+      "quiz-rag": 80
+    },
+    "last_activity": "2026-12-13"
+  }
+]

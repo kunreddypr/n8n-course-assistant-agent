@@ -1,0 +1,26 @@
+[
+  {
+    "id": "m1",
+    "title": "How the web talks: HTTP and REST APIs"
+  },
+  {
+    "id": "m2",
+    "title": "Working with JSON and webhooks"
+  },
+  {
+    "id": "m3",
+    "title": "Prompt engineering basics"
+  },
+  {
+    "id": "m4",
+    "title": "Tool calling and agents"
+  },
+  {
+    "id": "m5",
+    "title": "RAG: retrieval augmented generation"
+  },
+  {
+    "id": "m6",
+    "title": "Capstone: ship an automation"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "_note": "illustrative",
+  "answer": "You have finished 3 of 6 modules (50%). Your next module is 'Tool calling and agents'. Your quiz-apis score so far is 67%.",
+  "sources": [],
+  "tools_used": [
+    "get_learner_progress"
+  ],
+  "session_id": "demo-1"
+}

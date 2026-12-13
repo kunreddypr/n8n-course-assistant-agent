@@ -1,0 +1,9 @@
+{
+  "_note": "illustrative",
+  "answer": "You got 1 out of 3 (33%). q1 is correct. For q2, a 404 means the resource was not found, not a server error. For q3, with a webhook the service where the event happened sends the request to you.",
+  "sources": [],
+  "tools_used": [
+    "grade_quiz"
+  ],
+  "session_id": "l001"
+}

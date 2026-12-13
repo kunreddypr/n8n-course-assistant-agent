@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "The request body is not valid.",
+    "details": [
+      "\"question\" is required and must be a non-empty string",
+      "\"learner_id\" must match ^[A-Za-z0-9_-]{1,32}$"
+    ]
+  }
+}

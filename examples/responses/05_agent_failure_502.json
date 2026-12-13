@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "assistant_unavailable",
+    "message": "The assistant could not answer right now. Please try again in a moment.",
+    "execution_id": "6"
+  }
+}

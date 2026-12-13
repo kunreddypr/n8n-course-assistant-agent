@@ -1,0 +1,11 @@
+{
+  "_note": "illustrative: the answer text depends on the model you configure; the structure is what the workflow returns",
+  "answer": "A test URL (/webhook-test/...) only listens while you click 'Listen for test event' in the editor, which is useful while building. The production URL (/webhook/...) works only once the workflow is active.",
+  "sources": [
+    "02_webhooks_and_json.md"
+  ],
+  "tools_used": [
+    "search_course_notes"
+  ],
+  "session_id": "l001"
+}

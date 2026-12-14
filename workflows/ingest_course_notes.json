@@ -174,8 +174,8 @@
     },
     {
       "parameters": {
-        "content": "Run once after starting n8n (manual run, or POST /webhook/ingest-course-notes once the workflow is active) and again whenever a note changes. The in-memory store is emptied when n8n restarts.",
-        "height": 120,
+        "content": "Run once after starting n8n (manual run, or POST /webhook/ingest-course-notes once the workflow is active) and again whenever a note changes or the embedding model changes. The in-memory store is emptied when n8n restarts.\n\nEmbeddings: default gemini-embedding-001 (EMBEDDING_MODEL). The credential \"LLM (OpenAI-compatible)\" must use Base URL https://generativelanguage.googleapis.com/v1beta/openai/ and a Gemini API key. See README.",
+        "height": 200,
         "width": 300
       },
       "id": "a1f4c1b2-0009-4a10-9c01-000000000009",

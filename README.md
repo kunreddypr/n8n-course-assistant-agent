@@ -20,7 +20,7 @@ flowchart LR
     A <-->|tool calls| T2[get_learner_progress<br/>HTTP GET]
     A <-->|tool calls| T3[grade_quiz<br/>HTTP POST]
     A --- M[Window memory]
-    A --- L[Chat model<br/>OpenAI-compatible]
+    A --- L[Chat model<br/>Gemini via OpenAI-compatible endpoint]
     T2 --> P[(FastAPI progress API)]
     T3 --> P
     A -->|ok| F[Format response<br/>answer + sources + tools_used]
@@ -53,10 +53,10 @@ docker-compose.yml n8n + progress API
 
 ## Running it
 
-Requirements: Docker with Compose, and an API key for any OpenAI-compatible provider (chat + embeddings).
+Requirements: Docker with Compose, and an API key. By default this uses Google Gemini through its OpenAI-compatible endpoint, which has a free tier; OpenAI also works (see below).
 
 ```bash
-cp .env.example .env     # set LLM_API_KEY / LLM_BASE_URL / models and a long N8N_ENCRYPTION_KEY
+cp .env.example .env     # check the model names and set a long N8N_ENCRYPTION_KEY
 docker compose up -d --build
 ```
 
@@ -72,10 +72,27 @@ or in the editor: *Workflows → Import from file* for both JSON files.
 
 Then, in the n8n UI:
 
-1. Create a credential of type **OpenAI** named `LLM (OpenAI-compatible)`. Put your key in it and, if you do not use OpenAI itself, change *Base URL* (for example a local Ollama or vLLM endpoint). Open the chat model and both embeddings nodes once and select this credential.
+1. Create a credential of type **OpenAI** named `LLM (OpenAI-compatible)`, as described in "Getting a free API key" below. Open the chat model node and both embeddings nodes (one in each workflow) and select this credential.
 2. The model names come from `LLM_MODEL` and `EMBEDDING_MODEL` in `.env` (read with `$env`, which is why `N8N_BLOCK_ENV_ACCESS_IN_NODE=false` is set in the compose file).
 3. Run **Course notes ingestion** once (manual execution). Re-run it when a note changes. The in-memory store is empty after every n8n restart.
 4. Activate **Course assistant agent**.
+
+### Getting a free API key
+
+The default provider is Google Gemini, called through its OpenAI-compatible endpoint, so the normal n8n **OpenAI** nodes and credential are used.
+
+1. Open [Google AI Studio](https://aistudio.google.com/apikey), sign in with a Google account and create an API key.
+2. In n8n go to *Credentials → Create credential → OpenAI* and fill in:
+   - **API Key**: the Gemini key
+   - **Base URL**: `https://generativelanguage.googleapis.com/v1beta/openai/`
+
+   Name it `LLM (OpenAI-compatible)` and save. Use *Test* if it is offered.
+3. Select this credential in `Chat model` and in `Embeddings` in both workflows.
+4. Defaults, set in `.env`: `LLM_MODEL=gemini-3.5-flash-lite` and `EMBEDDING_MODEL=gemini-embedding-001`. Both are listed as free of charge on the free tier in Google's pricing page. `gemini-2.5-flash`, which used to be the usual suggestion, was deprecated in December 2026 and is routed to `gemini-3.5-flash-lite`, so I did not use it.
+
+Free-tier caveat: the free tier has rate limits per project (requests per minute, tokens per minute and requests per day). One question can cause several model calls, because the agent calls the model again after each tool call, and ingestion embeds every chunk. If you send requests quickly, Google can answer with a 429 error; wait a minute and try again, or space out the calls. The exact limits are shown per project in AI Studio and change over time. On the free tier Google may also use the prompts to improve its products, so do not send personal data.
+
+**Switching back to OpenAI.** Change the credential: API key = your OpenAI key, Base URL = `https://api.openai.com/v1`. In `.env` set `LLM_MODEL=gpt-4o-mini` and `EMBEDDING_MODEL=text-embedding-3-small`, then `docker compose up -d` to pass the new values, and run **Course notes ingestion** again. Always re-run ingestion after changing the embedding model, because vectors from two different models are not comparable.
 
 ### Example request
 
@@ -126,7 +143,7 @@ pytest
 
 ## Status and known limits
 
-- The workflows were imported with `n8n import:workflow` and executed on n8n 2.50.11 (npm install) against a local stub that mimics the OpenAI chat/embeddings API. That covered ingestion, the retrieval tool with sources, both HTTP tools, memory, the 400 path and the 502 path. It has not been run against a real hosted model, and the compose file has not been started in Docker. Real answers will differ from the examples.
+- The workflows were imported with `n8n import:workflow` and executed on n8n 2.50.11 (npm install) against a local stub that mimics the OpenAI chat/embeddings API. That covered ingestion, the retrieval tool with sources, both HTTP tools, memory, the 400 path and the 502 path. It has not been run against a real hosted model (neither Gemini nor OpenAI), and the compose file has not been started in Docker. Real answers will differ from the examples.
 - The in-memory vector store and memory are not persistent and not shared across n8n instances.
 - The webhook is unauthenticated.
 - The progress API uses static JSON files.

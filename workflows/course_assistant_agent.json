@@ -287,8 +287,8 @@
     },
     {
       "parameters": {
-        "content": "**Course assistant**\nPOST /webhook/course-assistant with JSON {question, learner_id?, session_id?}.\nValid input goes to the agent, invalid input gets a 400, agent failures take the error branch (502).",
-        "height": 140,
+        "content": "**Course assistant**\nPOST /webhook/course-assistant with JSON {question, learner_id?, session_id?}.\nValid input goes to the agent, invalid input gets a 400, agent failures take the error branch (502).\n\nModel: default gemini-3.5-flash-lite (LLM_MODEL), credential \"LLM (OpenAI-compatible)\" with Base URL https://generativelanguage.googleapis.com/v1beta/openai/. See README.",
+        "height": 220,
         "width": 360
       },
       "id": "b2e5d2c3-0016-4b20-8d01-000000000016",
